@@ -81,15 +81,22 @@ function iniciarCatalogo() {
 // Escreve o erro no span embaixo do campo. Ex.: o campo "nome" usa o span "erro-nome".
 function mostrarErro(campo, mensagem) {
   document.getElementById("erro-" + campo.id).textContent = mensagem;
-  campo.classList.add("campo-invalido");
+  campo.classList.remove("campo-valido");
+  campo.classList.add("campo-invalido");   // borda vermelha
   campo.setAttribute("aria-invalid", "true");
 }
 
-// Apaga o erro do campo.
+// Apaga o erro e tira a cor da borda: o campo volta ao normal.
 function limparErro(campo) {
   document.getElementById("erro-" + campo.id).textContent = "";
-  campo.classList.remove("campo-invalido");
+  campo.classList.remove("campo-invalido", "campo-valido");
   campo.removeAttribute("aria-invalid");
+}
+
+// Apaga o erro e deixa a borda verde.
+function marcarCampoValido(campo) {
+  limparErro(campo);
+  campo.classList.add("campo-valido");
 }
 
 // Confere o formato do e-mail: texto + @ + texto + ponto + texto, sem espaços.
@@ -157,7 +164,7 @@ function validarFormulario(formulario) {
     const mensagem = buscarErroDoCampo(campo);
 
     if (mensagem === "") {
-      limparErro(campo);
+      marcarCampoValido(campo);
     } else {
       mostrarErro(campo, mensagem);
       if (primeiroCampoComErro === null) {
@@ -200,6 +207,7 @@ function enviarFormulario(evento) {
     // O site é estático: nada é enviado para um servidor, só mostramos a confirmação
     mostrarSucesso(formulario.livro.value, formulario.data.value);
     formulario.reset(); // limpa os campos
+    formulario.querySelectorAll("input, select").forEach(limparErro); // tira as bordas verdes
   }
 }
 
@@ -207,10 +215,13 @@ function iniciarFormulario() {
   const formulario = document.getElementById("form-emprestimo");
   formulario.addEventListener("submit", enviarFormulario);
 
-  // Quando o usuário começa a corrigir um campo, o erro dele some
+  // A cada mudança, o erro do campo some. Se ele já estiver certo, a borda fica verde
   formulario.querySelectorAll("input, select").forEach(function (campo) {
     campo.addEventListener("input", function () {
       limparErro(campo);
+      if (buscarErroDoCampo(campo) === "") {
+        marcarCampoValido(campo);
+      }
     });
   });
 }

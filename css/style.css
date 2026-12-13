@@ -1,39 +1,45 @@
 /* =====================================================
    BIBLIOTECA ONLINE
-   1. Cores e base
+   1. Variáveis e base
    2. Cabeçalho e menu
-   3. Seções e botões
-   4. Apresentação da página inicial
+   3. Estrutura, títulos e botões
+   4. Banner da página inicial
    5. Cards de livros
-   6. Busca e filtros
-   7. Formulário
-   8. Rodapé e botão do topo
+   6. Sobre e horários
+   7. Busca e filtros
+   8. Formulário
    9. Página de posicionamento
-   10. Media queries
+   10. Rodapé e botão do topo
+   11. Media queries
    ===================================================== */
 
 
-/* ---------- 1. CORES E BASE ---------- */
+/* ---------- 1. VARIÁVEIS E BASE ---------- */
 
-/* Variáveis: mudando a cor aqui, ela muda no site inteiro */
+/* Mudando um valor aqui, ele muda no site inteiro */
 :root {
-  --verde: #17453a;
-  --verde-escuro: #0f3129;
-  --latao: #f0c14b;
-  --fundo: #edf2ef;
+  /* Cores */
+  --principal: #14273f;         /* azul-marinho */
+  --principal-escura: #0c1929;
+  --detalhe: #c29b45;           /* dourado: o único detalhe de cor */
+  --fundo: #f7f7f5;             /* off-white */
   --branco: #ffffff;
-  --texto: #1b2b26;
-  --borda: #7d918a;
-  --erro: #a81c2b;
+  --texto: #1a1a1a;
+  --texto-suave: #55585d;
+  --linha: #d9d9d4;
+  --borda-campo: #83878d;
+  --erro: #b3161f;
+  --certo: #1e7a3c;
 
-  /* Uma cor de capa para cada categoria */
-  --romance: #8e2c48;
-  --tecnologia: #23598a;
-  --historia: #7d4e17;
-  --ficcao: #5a3d8a;
+  /* Fontes */
+  --fonte-titulo: "Merriweather", Georgia, serif;
+  --fonte-texto: "Inter", Arial, sans-serif;
 
-  --fonte-titulo: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --fonte-texto: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Medidas repetidas: deixam os espaços sempre iguais */
+  --largura: 1200px;
+  --margem-lateral: 32px;
+  --espaco-secao: 72px;
+  --raio: 2px;
 }
 
 /* border-box: padding e borda entram na conta da largura */
@@ -45,6 +51,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 110px;  /* o cabeçalho fixo não cobre o campo com erro */
 }
 
 /* body em coluna + main com flex: 1 mantém o rodapé no fim da tela */
@@ -55,6 +62,7 @@ body {
   background-color: var(--fundo);
   color: var(--texto);
   font-family: var(--fonte-texto);
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -64,26 +72,27 @@ main {
 
 h1, h2, h3 {
   font-family: var(--fonte-titulo);
-  line-height: 1.2;
-}
-
-h1 { font-size: 2.4rem; margin-bottom: 12px; }
-h2 { font-size: 1.6rem; margin-bottom: 16px; }
-
-p {
-  max-width: 65ch;
-  margin-bottom: 12px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 a {
-  color: var(--verde);
+  color: var(--principal);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  width: 100%;
 }
 
 /* Contorno visível para quem navega com a tecla Tab */
 :focus-visible {
-  outline: 3px solid var(--texto);
+  outline: 3px solid var(--detalhe);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--branco);
 }
 
 /* O JavaScript coloca e tira esta classe para esconder e mostrar elementos */
@@ -107,174 +116,193 @@ a {
   position: sticky;   /* gruda no topo quando a página rola */
   top: 0;
   z-index: 10;        /* fica por cima do conteúdo */
+  background-color: var(--branco);
+  border-bottom: 1px solid var(--linha);
+}
 
+.cabecalho-conteudo {
   display: flex;
   justify-content: space-between;  /* logo à esquerda, menu à direita */
   align-items: center;
-  gap: 16px;
-  padding: 12px 32px;
-  background-color: var(--verde-escuro);
+  max-width: var(--largura);
+  height: 76px;
+  margin: 0 auto;
+  padding: 0 var(--margem-lateral);
 }
 
 .logo {
-  color: var(--branco);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--principal);
   font-family: var(--fonte-titulo);
-  font-size: 1.4rem;
-  font-weight: bold;
+  font-size: 1.25rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .menu {
   display: flex;
-  gap: 4px;
-  list-style: none;
+  gap: 32px;
 }
 
 .menu a {
-  display: block;
-  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 76px;
+  border-top: 3px solid transparent;     /* compensa a borda de baixo */
   border-bottom: 3px solid transparent;
-  color: var(--branco);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .menu a:hover {
-  background-color: var(--verde);
+  color: var(--principal);
 }
 
 /* Link da página atual */
 .menu a[aria-current="page"] {
-  border-bottom-color: var(--latao);
+  border-bottom-color: var(--detalhe);
+  color: var(--principal);
 }
 
 
-/* ---------- 3. SEÇÕES E BOTÕES ---------- */
+/* ---------- 3. ESTRUTURA, TÍTULOS E BOTÕES ---------- */
+
+/* Centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 var(--margem-lateral);
+}
 
 .secao {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;      /* centraliza na tela */
-  padding: 40px 32px;
+  padding: var(--espaco-secao) 0;
 }
 
-.secao-estreita {
-  max-width: 624px;
+.secao-branca {
+  background-color: var(--branco);
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
 }
 
-.duas-colunas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+.secao h2 {
+  font-size: 1.6rem;
 }
 
-.horario {
-  width: 100%;
-  border-collapse: collapse;
+/* Título da seção de um lado e link do outro */
+.secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linha);
 }
 
-.horario th,
-.horario td {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--borda);
+.secao-topo a {
+  font-weight: 500;
 }
 
-.horario th { font-weight: normal; text-align: left; }
-.horario td { font-weight: bold; text-align: right; }
+/* Faixa azul com o título, nas páginas internas */
+.titulo-pagina {
+  padding: 48px 0;
+  background-color: var(--principal);
+  color: var(--branco);
+}
+
+.titulo-pagina h1 {
+  margin-bottom: 8px;
+  font-size: 2.1rem;
+}
+
+.titulo-pagina p {
+  max-width: 65ch;
+  color: #d5dae1;
+}
 
 .botao {
-  display: inline-block;
-  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
   border: none;
-  border-radius: 4px;
-  background-color: var(--verde);
+  border-radius: var(--raio);
+  background-color: var(--principal);
   color: var(--branco);
   font: inherit;
-  font-weight: bold;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
 .botao:hover {
-  background-color: var(--verde-escuro);
+  background-color: var(--principal-escura);
 }
 
-.botao-claro {
-  background-color: var(--latao);
-  color: var(--texto);
+.botao-detalhe {
+  background-color: var(--detalhe);
+  color: var(--principal-escura);
 }
 
-.botao-claro:hover {
+.botao-detalhe:hover {
   background-color: var(--branco);
 }
 
 
-/* ---------- 4. APRESENTAÇÃO DA PÁGINA INICIAL ---------- */
+/* ---------- 4. BANNER DA PÁGINA INICIAL ---------- */
 
-.apresentacao {
-  background-color: var(--verde);
-  color: var(--branco);
-}
-
-.apresentacao-conteudo {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 48px;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 56px 32px 0;
-}
-
-.apresentacao-texto {
-  flex: 1;
-  padding-bottom: 56px;
-}
-
-.apresentacao-texto h1 {
-  font-size: 2.9rem;
-}
-
-.apresentacao-texto p {
-  max-width: 45ch;
-  margin-bottom: 24px;
-  font-size: 1.1rem;
-}
-
-/* Os livros ficam lado a lado, apoiados na borda de baixo (a prateleira) */
-.estante {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  padding: 0 16px;
-  border-bottom: 12px solid var(--latao);
-}
-
-.lombada {
+.banner {
+  position: relative;   /* referência para a foto e para a camada escura */
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 250px;
-  border-top: 10px solid rgba(255, 255, 255, 0.35);
-  border-radius: 3px 3px 0 0;
+  min-height: 520px;
+  background-color: var(--principal-escura);
   color: var(--branco);
-  font-family: var(--fonte-titulo);
-  font-size: 1.1rem;
-  writing-mode: vertical-rl;   /* deixa o texto na vertical */
 }
 
-/* Tamanhos diferentes para parecer uma estante de verdade */
-.lombada:nth-child(2) { height: 290px; width: 58px; }
-.lombada:nth-child(3) { height: 215px; width: 64px; }
-.lombada:nth-child(4) { height: 270px; }
-.lombada:nth-child(5) { height: 200px; width: 42px; }
-.lombada:nth-child(6) { height: 300px; }
-.lombada:nth-child(7) { height: 235px; width: 60px; }
+/* A foto ocupa o banner inteiro sem distorcer */
+.banner-foto {
+  position: absolute;
+  inset: 0;             /* top, right, bottom e left iguais a 0 */
+  height: 100%;
+  object-fit: cover;
+}
 
-.lombada.romance    { background-color: var(--romance); }
-.lombada.tecnologia { background-color: var(--tecnologia); }
-.lombada.historia   { background-color: var(--historia); }
-.lombada.ficcao     { background-color: var(--ficcao); }
+/* Camada escura por cima da foto, para o texto ficar legível */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 25, 41, 0.74);
+}
+
+.banner-texto {
+  position: relative;
+  z-index: 1;           /* deixa o texto acima da camada escura */
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.banner-texto h1 {
+  max-width: 17ch;
+  margin-bottom: 20px;
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+
+.banner-texto p {
+  max-width: 52ch;
+  margin-bottom: 32px;
+  font-size: 1.125rem;
+}
 
 
 /* ---------- 5. CARDS DE LIVROS (Grid) ---------- */
@@ -282,65 +310,132 @@ a {
 .lista-livros {
   display: grid;
   grid-template-columns: repeat(4, 1fr);  /* 4 colunas iguais */
-  gap: 32px 24px;
+  gap: 48px 32px;
 }
 
 .livro {
   position: relative;   /* referência para o selo, que é absolute */
-}
-
-/* A capa é só CSS: cor de fundo + uma faixa escura imitando a lombada */
-.capa {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;  /* título em cima, autor embaixo */
-  height: 300px;
-  padding: 52px 18px 20px;
-  border-left: 14px solid rgba(0, 0, 0, 0.3);
-  border-radius: 3px 8px 8px 3px;
-  color: var(--branco);
+  gap: 16px;
 }
 
-/* A cor da capa depende do atributo data-categoria do card */
-.livro[data-categoria="romance"] .capa    { background-color: var(--romance); }
-.livro[data-categoria="tecnologia"] .capa { background-color: var(--tecnologia); }
-.livro[data-categoria="historia"] .capa   { background-color: var(--historia); }
-.livro[data-categoria="ficcao"] .capa     { background-color: var(--ficcao); }
-
-.livro-titulo {
-  font-size: 1.5rem;
-  overflow-wrap: break-word;
+/* Proporção 2:3, a mesma de um livro de verdade */
+.capa {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background-color: var(--linha);
+  box-shadow: 0 2px 8px rgba(12, 25, 41, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.livro-autor {
-  margin: 0;
+/* cover preenche o espaço cortando a sobra, sem esticar a imagem */
+.capa img {
+  height: 100%;
+  object-fit: cover;
 }
 
-.livro-categoria {
-  margin: 8px 0 0;
+/* Capa mais larga que 2:3: corta só a direita para não perder o título */
+.capa .alinhar-esquerda {
+  object-position: left;
 }
 
 .selo {
   position: absolute;   /* se posiciona em relação ao .livro */
-  top: 12px;
-  right: -6px;
-  padding: 2px 12px;
-  background-color: var(--latao);
-  color: var(--texto);
+  top: -14px;           /* fica sobre a borda de cima, sem tampar a capa */
+  left: 12px;
+  z-index: 1;
+  padding: 4px 12px;
+  background-color: var(--detalhe);
+  color: var(--principal-escura);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+/* Ao passar o mouse, a capa (com o selo) sobe um pouco */
+.livro:hover .capa,
+.livro:hover .selo {
+  transform: translateY(-6px);
+}
+
+.livro:hover .capa {
+  box-shadow: 0 10px 20px rgba(12, 25, 41, 0.26);
+}
+
+.livro-titulo {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+  overflow-wrap: break-word;
+}
+
+.livro-autor {
+  color: var(--texto-suave);
+  font-size: 0.925rem;
+}
+
+.livro-categoria {
+  margin-top: 8px;
+  color: var(--principal);
   font-size: 0.875rem;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 
-/* ---------- 6. BUSCA E FILTROS ---------- */
+/* ---------- 6. SOBRE E HORÁRIOS ---------- */
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+}
+
+.duas-colunas h2 {
+  margin-bottom: 20px;
+}
+
+.texto p {
+  max-width: 60ch;
+  margin-bottom: 16px;
+}
+
+.horarios li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.horarios li:first-child {
+  border-top: 1px solid var(--linha);
+}
+
+.horarios i {
+  width: 20px;
+  color: var(--principal);
+  text-align: center;
+}
+
+/* margin-left: auto empurra a hora para a direita */
+.horarios strong {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+
+/* ---------- 7. BUSCA E FILTROS ---------- */
 
 .ferramentas {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px 32px;
-  margin: 24px 0 32px;
+  gap: 24px 32px;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--linha);
 }
 
 .campo-busca {
@@ -348,22 +443,20 @@ a {
   min-width: 260px;
 }
 
-label {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: bold;
+/* A lupa é absolute dentro desta caixa relative */
+.busca-caixa {
+  position: relative;
 }
 
-input,
-select {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--borda);
-  border-radius: 4px;
-  background-color: var(--branco);
-  color: var(--texto);
-  font: inherit;
+.busca-caixa i {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  color: var(--texto-suave);
+}
+
+.busca-caixa input {
+  padding-left: 46px;
 }
 
 .filtros {
@@ -373,85 +466,115 @@ select {
 }
 
 .filtro {
-  min-height: 46px;
-  padding: 8px 16px;
-  border: 1px solid var(--verde);
-  border-radius: 4px;
-  background-color: transparent;
-  color: var(--verde);
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  color: var(--texto);
   font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.filtro:hover {
+  border-color: var(--principal);
 }
 
 /* Filtro que está ligado no momento */
 .filtro[aria-pressed="true"] {
-  background-color: var(--verde);
+  border-color: var(--principal);
+  background-color: var(--principal);
   color: var(--branco);
 }
 
 .sem-resultado {
-  padding: 40px 0;
-  font-size: 1.1rem;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.sem-resultado strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
 }
 
 
-/* ---------- 7. FORMULÁRIO ---------- */
+/* ---------- 8. FORMULÁRIO ---------- */
 
-.formulario {
-  margin-top: 24px;
+.emprestimo {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* formulário maior, informações menores */
+  gap: 48px;
+  align-items: start;
+}
+
+.painel {
+  padding: 40px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+}
+
+.emprestimo h2 {
+  margin-bottom: 24px;
+  font-size: 1.3rem;
+}
+
+.informacoes .horarios {
+  margin-bottom: 24px;
 }
 
 .campo {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
-/* O JavaScript coloca esta classe no campo que tem erro */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  color: var(--texto);
+  font: inherit;
+}
+
+/* O JavaScript coloca uma destas classes em cada campo */
 .campo-invalido {
   border: 2px solid var(--erro);
+}
+
+.campo-valido {
+  border: 2px solid var(--certo);
 }
 
 .erro {
   display: block;
   color: var(--erro);
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+
+/* Só cria o espaço quando existe mensagem dentro do span */
+.erro:not(:empty) {
+  margin-top: 6px;
 }
 
 .sucesso {
   margin-top: 24px;
-  padding: 16px;
-  border-radius: 4px;
-  background-color: var(--verde);
-  color: var(--branco);
-}
-
-
-/* ---------- 8. RODAPÉ E BOTÃO DO TOPO ---------- */
-
-.rodape {
-  margin-top: 40px;
-  padding: 24px 32px 80px;   /* espaço extra para o botão fixo não cobrir o texto */
-  background-color: var(--verde-escuro);
-  color: var(--branco);
-  text-align: center;
-}
-
-.rodape p {
-  max-width: none;
-  margin: 0;
-}
-
-.botao-topo {
-  position: fixed;   /* preso à janela, não acompanha a rolagem */
-  right: 20px;
-  bottom: 20px;
-  z-index: 10;
-  padding: 10px 16px;
-  border: 2px solid var(--verde-escuro);
-  border-radius: 4px;
-  background-color: var(--branco);
-  color: var(--verde-escuro);
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
+  padding: 16px 20px;
+  border: 1px solid var(--certo);
+  border-left-width: 5px;
+  border-radius: var(--raio);
+  font-weight: 500;
 }
 
 
@@ -460,28 +583,66 @@ select {
 .exemplo {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 32px;
 }
 
+.exemplo h2 {
+  margin-bottom: 12px;
+}
+
+.exemplo p {
+  margin-bottom: 12px;
+}
+
+.exemplo pre {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--detalhe);
+  background-color: var(--fundo);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* Área onde o exemplo acontece */
 .demo {
-  padding: 20px;
-  border: 2px dashed var(--borda);
-  background-color: var(--branco);
+  min-height: 250px;
+  padding: 24px;
+  border: 1px solid var(--linha);
+  background-color: var(--fundo);
+}
+
+/* Exemplo que só tem texto: não precisa da altura mínima */
+.demo-texto {
+  min-height: 0;
 }
 
 .caixa {
-  width: 180px;
-  margin-bottom: 8px;
-  padding: 10px;
-  background-color: #cfdcd6;
+  max-width: 220px;
+  height: 52px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+  border: 1px solid var(--borda-campo);
+  background-color: var(--branco);
+  font-weight: 500;
+  line-height: 50px;   /* centraliza o texto na altura */
 }
 
+/* A caixa que recebe o position em cada exemplo */
 .caixa-destaque {
-  background-color: var(--latao);
-  font-weight: bold;
+  border-color: var(--principal);
+  background-color: var(--principal);
+  color: var(--branco);
+}
+
+/* Contorno tracejado: mostra o lugar original do elemento */
+.lugar-original {
+  max-width: 220px;
+  height: 52px;
+  margin-bottom: 12px;
+  outline: 2px dashed var(--borda-campo);
 }
 
 .ex-static {
@@ -491,20 +652,18 @@ select {
 
 .ex-relative {
   position: relative;
-  top: 15px;
+  top: 16px;
   left: 40px;
 }
 
 .ex-pai-relative {
   position: relative;  /* o "pai" que serve de referência */
-  min-height: 180px;
 }
 
 .ex-absolute {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  width: auto;
+  right: 16px;
+  bottom: 16px;
   margin: 0;
 }
 
@@ -512,13 +671,19 @@ select {
   position: fixed;
   left: 20px;
   bottom: 20px;
-  z-index: 10;
-  padding: 12px 16px;
+  z-index: 5;
+  margin: 0;
+  border-color: var(--detalhe);
 }
 
 .ex-area-rolagem {
-  height: 220px;
+  height: 250px;
+  padding-top: 0;      /* assim a caixa gruda bem no topo da área */
   overflow-y: auto;    /* cria a barra de rolagem dentro da área */
+}
+
+.ex-area-rolagem .caixa:first-child {
+  margin-top: 24px;
 }
 
 .ex-sticky {
@@ -527,74 +692,256 @@ select {
 }
 
 
-/* ---------- 10. MEDIA QUERIES (responsividade) ---------- */
+/* ---------- 10. RODAPÉ E BOTÃO DO TOPO ---------- */
+
+.rodape {
+  background-color: var(--principal-escura);
+  color: #d5dae1;
+  font-size: 0.95rem;
+}
+
+.rodape-colunas {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+  gap: 48px;
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+
+.rodape h2 {
+  margin-bottom: 16px;
+  color: var(--branco);
+  font-size: 1rem;
+}
+
+.rodape address {
+  font-style: normal;
+}
+
+.rodape li {
+  margin-bottom: 8px;
+}
+
+.rodape a {
+  color: inherit;
+}
+
+.rodape a:hover {
+  color: var(--branco);
+}
+
+/* Espaço extra embaixo para os elementos fixed não cobrirem o texto */
+.rodape-final {
+  padding: 24px 0 88px;
+  border-top: 1px solid #33445a;
+  text-align: center;
+}
+
+.botao-topo {
+  position: fixed;   /* preso à janela, não acompanha a rolagem */
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--detalhe);
+  border-radius: var(--raio);
+  background-color: var(--principal);
+  color: var(--branco);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.botao-topo:hover {
+  background-color: var(--principal-escura);
+}
+
+
+/* ---------- 11. MEDIA QUERIES (responsividade) ---------- */
 
 /* Tablet: até 900px de largura */
 @media (max-width: 900px) {
+  :root {
+    --espaco-secao: 56px;
+  }
+
+  .menu {
+    gap: 20px;
+  }
+
+  /* Só o texto no menu, para caber ao lado do logo */
+  .menu i {
+    display: none;
+  }
+
+  /* 2 colunas, com os dados do livro ao lado da capa */
   .lista-livros {
     grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
   }
 
-  /* O texto fica em cima e a estante embaixo */
-  .apresentacao-conteudo {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+  .livro {
+    flex-direction: row;
+    gap: 20px;
   }
 
-  .apresentacao-texto {
-    padding-bottom: 40px;
+  .capa {
+    flex: 0 0 50%;   /* a capa ocupa metade do card */
+    align-self: flex-start;
   }
 
-  .estante {
-    justify-content: center;
+  .banner-texto h1 {
+    font-size: 2.6rem;
+  }
+
+  .duas-colunas {
+    gap: 40px;
+  }
+
+  .emprestimo,
+  .exemplo {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .rodape-colunas {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
   }
 }
 
 /* Celular: até 600px de largura */
 @media (max-width: 600px) {
-  .lista-livros,
+  :root {
+    --margem-lateral: 16px;
+    --espaco-secao: 40px;
+  }
+
+  /* Logo em cima e menu embaixo. O top negativo deixa o logo (56px)
+     sair da tela ao rolar: só o menu continua grudado no topo */
+  .cabecalho {
+    top: -56px;
+  }
+
+  .cabecalho-conteudo {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+  }
+
+  .logo {
+    height: 56px;
+  }
+
+  /* Menu com 2 links por linha */
+  .menu {
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--linha);
+  }
+
+  .menu li {
+    flex: 0 0 50%;
+  }
+
+  .menu a {
+    height: 46px;
+    border-top-width: 0;
+    font-size: 0.875rem;
+  }
+
+  .menu i {
+    display: inline-block;
+    width: 18px;
+    text-align: center;
+  }
+
+  /* 2 livros por linha, com os dados embaixo da capa */
+  .lista-livros {
+    gap: 32px 16px;
+  }
+
+  .livro {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .capa {
+    flex: none;
+    width: 100%;
+  }
+
+  .livro-titulo {
+    font-size: 0.95rem;
+  }
+
+  .banner {
+    min-height: 440px;
+  }
+
+  .banner-texto h1 {
+    font-size: 2.1rem;
+  }
+
+  .titulo-pagina {
+    padding: 32px 0;
+  }
+
+  .titulo-pagina h1 {
+    font-size: 1.7rem;
+  }
+
+  .secao h2 {
+    font-size: 1.35rem;
+  }
+
+  .secao-topo {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
   .duas-colunas,
-  .exemplo {
+  .rodape-colunas {
     grid-template-columns: 1fr;
   }
 
-  .duas-colunas,
-  .exemplo {
-    gap: 24px;
+  .rodape-colunas {
+    gap: 32px;
   }
 
-  /* Menu empilhado. Aqui o cabeçalho deixa de ser sticky,
-     porque empilhado ele cobriria boa parte da tela */
-  .cabecalho {
-    position: static;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 20px;
+  /* Links mais altos, fáceis de tocar com o dedo */
+  .rodape li {
+    margin-bottom: 0;
   }
 
-  .menu {
-    flex-direction: column;
+  .rodape li a {
+    display: block;
+    padding: 10px 0;
   }
 
-  .secao {
-    padding-left: 20px;
-    padding-right: 20px;
+  .painel {
+    padding: 24px 16px;
   }
 
-  h1 { font-size: 2rem; }
+  .painel .botao {
+    width: 100%;
+  }
 
-  .apresentacao-conteudo { padding: 36px 20px 0; }
-  .apresentacao-texto h1 { font-size: 2.1rem; }
-
-  /* Esconde as duas últimas lombadas para a estante caber */
-  .estante { padding: 0; }
-  .lombada:nth-child(n + 6) { display: none; }
-
-  .capa { height: 240px; }
+  .filtro {
+    min-height: 46px;
+    padding: 0 14px;
+  }
 }
 
 /* Respeita quem configurou o sistema para ter menos animação */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .capa,
+  .selo {
+    transition: none;
+  }
 }

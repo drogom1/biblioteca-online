@@ -18,10 +18,16 @@ O estilo fica em `css/style.css` e a lógica em `js/script.js`.
 ## O que foi usado
 
 - **HTML semântico:** `header`, `nav`, `main`, `section`, `article` e `footer`
-- **CSS:** Grid nos livros, Flexbox no cabeçalho e media queries em 900px e 600px
+- **CSS:** Grid nos livros, Flexbox no cabeçalho, variáveis no `:root` e media queries em 900px e 600px
 - **JavaScript puro:** busca, filtro, validação com regex e mensagens na própria página
 
-O projeto não usa frameworks nem imagens externas. O formulário é uma demonstração: os dados não são enviados nem guardados.
+O projeto não usa frameworks. As fontes (Google Fonts) e os ícones (Font Awesome) vêm da internet; as imagens ficam na pasta `img/`. O formulário é uma demonstração: os dados não são enviados nem guardados.
+
+## Créditos
+
+- **Capas dos livros:** [Open Library](https://openlibrary.org/). Os direitos são das editoras, e o uso aqui é apenas acadêmico.
+- **Foto do banner:** [Pexels, foto 2908984](https://www.pexels.com/photo/2908984/), licença livre do Pexels.
+- **Endereço e horários:** fictícios.
 
 ## Como abrir no computador
 

@@ -8,104 +8,166 @@
   <title>Empréstimo | Biblioteca Online</title>
   <!-- Ícone vazio: evita que o navegador procure um favicon que não existe -->
   <link rel="icon" href="data:,">
+
+  <!-- Fontes do Google: Merriweather (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Merriweather:wght@700&amp;display=swap">
+
+  <!-- Font Awesome: só os ícones. O integrity garante que o arquivo não foi alterado -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+
+  <!-- Nosso CSS e nosso JavaScript. O defer faz o script rodar depois do HTML -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- defer: o script só roda depois que o HTML terminou de carregar -->
   <script src="js/script.js" defer></script>
 </head>
 <body>
 
   <!-- CABEÇALHO: igual em todas as páginas -->
   <header class="cabecalho">
-    <a class="logo" href="index.html">Biblioteca Online</a>
-    <nav aria-label="Menu principal">
-      <ul class="menu">
+    <div class="cabecalho-conteudo">
+      <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Biblioteca Online</a>
+      <nav aria-label="Menu principal">
         <!-- aria-current marca a página em que o usuário está -->
-        <li><a href="index.html">Início</a></li>
-        <li><a href="catalogo.html">Catálogo</a></li>
-        <li><a href="emprestimo.html" aria-current="page">Empréstimo</a></li>
-        <li><a href="posicionamento.html">Posicionamento</a></li>
-      </ul>
-    </nav>
+        <ul class="menu">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Início</a></li>
+          <li><a href="catalogo.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Catálogo</a></li>
+          <li><a href="emprestimo.html" aria-current="page"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Empréstimo</a></li>
+          <li><a href="posicionamento.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Posicionamento</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
 
-    <section class="secao secao-estreita">
-      <h1>Pedido de empréstimo</h1>
-      <p>Preencha todos os campos para reservar o livro.</p>
-
-      <!-- novalidate desliga a validação do navegador: quem valida é o nosso JavaScript -->
-      <form class="formulario" id="form-emprestimo" novalidate>
-
-        <!-- Cada campo tem: label, input e um span vazio onde o erro aparece -->
-        <div class="campo">
-          <label for="nome">Nome completo</label>
-          <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome">
-          <span class="erro" id="erro-nome"></span>
-        </div>
-
-        <div class="campo">
-          <label for="matricula">Matrícula (só números)</label>
-          <input type="text" id="matricula" name="matricula" inputmode="numeric" aria-describedby="erro-matricula">
-          <span class="erro" id="erro-matricula"></span>
-        </div>
-
-        <div class="campo">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.com" aria-describedby="erro-email">
-          <span class="erro" id="erro-email"></span>
-        </div>
-
-        <div class="campo">
-          <label for="livro">Livro</label>
-          <select id="livro" name="livro" aria-describedby="erro-livro">
-            <option value="">Selecione um livro</option>
-            <optgroup label="Romance">
-              <option value="Dom Casmurro">Dom Casmurro</option>
-              <option value="Orgulho e Preconceito">Orgulho e Preconceito</option>
-              <option value="Iracema">Iracema</option>
-            </optgroup>
-            <optgroup label="Tecnologia">
-              <option value="Código Limpo">Código Limpo</option>
-              <option value="O Programador Pragmático">O Programador Pragmático</option>
-              <option value="Algoritmos: Teoria e Prática">Algoritmos: Teoria e Prática</option>
-            </optgroup>
-            <optgroup label="História">
-              <option value="1808">1808</option>
-              <option value="Sapiens">Sapiens</option>
-              <option value="Brasil: Uma Biografia">Brasil: Uma Biografia</option>
-            </optgroup>
-            <optgroup label="Ficção">
-              <option value="Duna">Duna</option>
-              <option value="1984">1984</option>
-              <option value="Fahrenheit 451">Fahrenheit 451</option>
-            </optgroup>
-          </select>
-          <span class="erro" id="erro-livro"></span>
-        </div>
-
-        <div class="campo">
-          <label for="data">Data de retirada</label>
-          <input type="date" id="data" name="data" aria-describedby="erro-data">
-          <span class="erro" id="erro-data"></span>
-        </div>
-
-        <button type="submit" class="botao">Pedir empréstimo</button>
-      </form>
-
-      <!-- O JavaScript escreve aqui a mensagem de sucesso -->
-      <p class="sucesso escondido" id="mensagem-sucesso" role="status"></p>
+    <section class="titulo-pagina">
+      <div class="container">
+        <h1>Pedido de empréstimo</h1>
+        <p>Preencha todos os campos para reservar o livro.</p>
+      </div>
     </section>
 
+    <section class="secao">
+      <div class="container emprestimo">
+
+        <div class="painel">
+          <h2>Dados do pedido</h2>
+
+          <!-- novalidate desliga a validação do navegador: quem valida é o nosso JavaScript -->
+          <form id="form-emprestimo" novalidate>
+
+            <!-- Cada campo tem: label, input e um span vazio onde o erro aparece -->
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome">
+              <span class="erro" id="erro-nome"></span>
+            </div>
+
+            <div class="campo">
+              <label for="matricula">Matrícula (só números)</label>
+              <input type="text" id="matricula" name="matricula" inputmode="numeric" aria-describedby="erro-matricula">
+              <span class="erro" id="erro-matricula"></span>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.com" aria-describedby="erro-email">
+              <span class="erro" id="erro-email"></span>
+            </div>
+
+            <div class="campo">
+              <label for="livro">Livro</label>
+              <select id="livro" name="livro" aria-describedby="erro-livro">
+                <option value="">Selecione um livro</option>
+                <optgroup label="Romance">
+                  <option value="Dom Casmurro">Dom Casmurro</option>
+                  <option value="Orgulho e Preconceito">Orgulho e Preconceito</option>
+                  <option value="Iracema">Iracema</option>
+                </optgroup>
+                <optgroup label="Tecnologia">
+                  <option value="Código Limpo">Código Limpo</option>
+                  <option value="O Programador Pragmático">O Programador Pragmático</option>
+                  <option value="Algoritmos: Teoria e Prática">Algoritmos: Teoria e Prática</option>
+                </optgroup>
+                <optgroup label="História">
+                  <option value="1808">1808</option>
+                  <option value="Sapiens">Sapiens</option>
+                  <option value="Brasil: Uma Biografia">Brasil: Uma Biografia</option>
+                </optgroup>
+                <optgroup label="Ficção">
+                  <option value="Duna">Duna</option>
+                  <option value="1984">1984</option>
+                  <option value="Fahrenheit 451">Fahrenheit 451</option>
+                </optgroup>
+              </select>
+              <span class="erro" id="erro-livro"></span>
+            </div>
+
+            <div class="campo">
+              <label for="data">Data de retirada</label>
+              <input type="date" id="data" name="data" aria-describedby="erro-data">
+              <span class="erro" id="erro-data"></span>
+            </div>
+
+            <button type="submit" class="botao">Pedir empréstimo</button>
+          </form>
+
+          <!-- O JavaScript escreve aqui a mensagem de sucesso -->
+          <p class="sucesso escondido" id="mensagem-sucesso" role="status"></p>
+        </div>
+
+        <aside class="informacoes">
+          <h2>Horário de retirada</h2>
+          <ul class="horarios">
+            <li><i class="fa-solid fa-clock" aria-hidden="true"></i> Segunda a sexta <strong>8h às 22h</strong></li>
+            <li><i class="fa-solid fa-clock" aria-hidden="true"></i> Sábado <strong>9h às 13h</strong></li>
+            <li><i class="fa-solid fa-door-closed" aria-hidden="true"></i> Domingo e feriados <strong>Fechada</strong></li>
+          </ul>
+          <p>Retire o livro no balcão e leve um documento com foto.</p>
+        </aside>
+
+      </div>
+    </section>
   </main>
 
   <!-- RODAPÉ: igual em todas as páginas -->
   <footer class="rodape">
-    <p>Samuel Costa da Cunha – Programação Web 2026</p>
+    <div class="container rodape-colunas">
+      <div>
+        <h2>Biblioteca Online</h2>
+        <p>Acervo de romance, tecnologia, história e ficção para consulta e empréstimo.</p>
+      </div>
+      <div>
+        <h2>Endereço</h2>
+        <address>Rua das Letras, 250<br>Centro, Cidade Universitária</address>
+      </div>
+      <div>
+        <h2>Horário</h2>
+        <ul>
+          <li>Segunda a sexta: 8h às 22h</li>
+          <li>Sábado: 9h às 13h</li>
+        </ul>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="emprestimo.html">Empréstimo</a></li>
+          <li><a href="posicionamento.html">Posicionamento</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="rodape-final">
+      <p class="container">Samuel Costa da Cunha – Programação Web 2026</p>
+    </div>
   </footer>
 
   <!-- Botão com position: fixed. O JavaScript mostra quando a página é rolada -->
-  <button type="button" class="botao-topo escondido" id="botao-topo">Voltar ao topo</button>
+  <button type="button" class="botao-topo escondido" id="botao-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
 </body>
 </html>

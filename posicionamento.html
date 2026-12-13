@@ -8,113 +8,176 @@
   <title>Posicionamento | Biblioteca Online</title>
   <!-- Ícone vazio: evita que o navegador procure um favicon que não existe -->
   <link rel="icon" href="data:,">
+
+  <!-- Fontes do Google: Merriweather (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Merriweather:wght@700&amp;display=swap">
+
+  <!-- Font Awesome: só os ícones. O integrity garante que o arquivo não foi alterado -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+
+  <!-- Nosso CSS e nosso JavaScript. O defer faz o script rodar depois do HTML -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- defer: o script só roda depois que o HTML terminou de carregar -->
   <script src="js/script.js" defer></script>
 </head>
 <body>
 
   <!-- CABEÇALHO: igual em todas as páginas -->
   <header class="cabecalho">
-    <a class="logo" href="index.html">Biblioteca Online</a>
-    <nav aria-label="Menu principal">
-      <ul class="menu">
+    <div class="cabecalho-conteudo">
+      <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Biblioteca Online</a>
+      <nav aria-label="Menu principal">
         <!-- aria-current marca a página em que o usuário está -->
-        <li><a href="index.html">Início</a></li>
-        <li><a href="catalogo.html">Catálogo</a></li>
-        <li><a href="emprestimo.html">Empréstimo</a></li>
-        <li><a href="posicionamento.html" aria-current="page">Posicionamento</a></li>
-      </ul>
-    </nav>
+        <ul class="menu">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Início</a></li>
+          <li><a href="catalogo.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Catálogo</a></li>
+          <li><a href="emprestimo.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Empréstimo</a></li>
+          <li><a href="posicionamento.html" aria-current="page"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Posicionamento</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
 
+    <section class="titulo-pagina">
+      <div class="container">
+        <h1>Posicionamento no CSS</h1>
+        <p>A propriedade position define como um elemento é colocado na página. Em cada exemplo, a caixa azul é a que recebe o position.</p>
+      </div>
+    </section>
+
     <section class="secao">
-      <h1>Posicionamento no CSS</h1>
-      <p>A propriedade <code>position</code> define como um elemento é colocado na página. Nos exemplos, a caixa amarela é a que recebe o <code>position</code>.</p>
-    </section>
+      <div class="container">
 
-    <!-- Cada exemplo tem a explicação de um lado e a demonstração do outro -->
-    <section class="secao exemplo">
-      <div>
-        <h2>static</h2>
-        <p>É o valor padrão. O elemento fica na ordem normal da página, e <code>top</code> e <code>left</code> não fazem efeito.</p>
-        <p>Aqui a caixa 2 tem <code>top: 20px</code>, mas não sai do lugar.</p>
-      </div>
-      <div class="demo">
-        <div class="caixa">Caixa 1</div>
-        <div class="caixa caixa-destaque ex-static">Caixa 2: static</div>
-        <div class="caixa">Caixa 3</div>
+        <!-- Cada exemplo tem a explicação de um lado e a demonstração do outro -->
+        <section class="painel exemplo">
+          <div>
+            <h2>static</h2>
+            <p>É o valor padrão. O elemento fica na ordem normal da página, e <code>top</code> e <code>left</code> não fazem efeito.</p>
+            <p>A caixa 2 tem <code>top: 20px</code>, mas não sai do lugar.</p>
+            <pre><code>position: static;
+top: 20px;  /* ignorado */</code></pre>
+          </div>
+          <div class="demo">
+            <div class="caixa">Caixa 1</div>
+            <div class="caixa caixa-destaque ex-static">Caixa 2: static</div>
+            <div class="caixa">Caixa 3</div>
+          </div>
+        </section>
+
+        <section class="painel exemplo">
+          <div>
+            <h2>relative</h2>
+            <p>O elemento se desloca a partir do lugar onde estaria, e o espaço original continua reservado.</p>
+            <p>O tracejado mostra o lugar original da caixa 2. As outras caixas não se mexeram.</p>
+            <pre><code>position: relative;
+top: 16px;
+left: 40px;</code></pre>
+          </div>
+          <div class="demo">
+            <div class="caixa">Caixa 1</div>
+            <div class="lugar-original">
+              <div class="caixa caixa-destaque ex-relative">Caixa 2: relative</div>
+            </div>
+            <div class="caixa">Caixa 3</div>
+          </div>
+        </section>
+
+        <section class="painel exemplo">
+          <div>
+            <h2>absolute</h2>
+            <p>O elemento sai da ordem normal e se posiciona em relação ao “pai” mais próximo que tenha <code>position</code> diferente de <code>static</code>.</p>
+            <p>A área do exemplo é <code>relative</code>, e a caixa azul está presa ao canto dela. O selo “Destaque” dos livros usa a mesma ideia.</p>
+            <pre><code>position: absolute;
+right: 16px;
+bottom: 16px;</code></pre>
+          </div>
+          <div class="demo ex-pai-relative">
+            <div class="caixa">Caixa 1</div>
+            <div class="caixa">Caixa 2</div>
+            <div class="caixa caixa-destaque ex-absolute">absolute</div>
+          </div>
+        </section>
+
+        <section class="painel exemplo">
+          <div>
+            <h2>fixed</h2>
+            <p>O elemento fica preso à janela do navegador e não se move quando a página rola.</p>
+            <p>O botão com a seta, que volta ao topo, também usa <code>fixed</code>.</p>
+            <pre><code>position: fixed;
+left: 20px;
+bottom: 20px;</code></pre>
+          </div>
+          <div class="demo demo-texto">
+            <p>Olhe o canto inferior esquerdo da janela: a caixa azul continua lá enquanto você rola a página.</p>
+            <div class="caixa caixa-destaque ex-fixed">Eu sou fixed</div>
+          </div>
+        </section>
+
+        <section class="painel exemplo">
+          <div>
+            <h2>sticky</h2>
+            <p>O elemento rola normalmente até chegar ao limite definido e então gruda ali.</p>
+            <p>Role a área do exemplo para ver. O cabeçalho do site também usa <code>sticky</code>.</p>
+            <pre><code>position: sticky;
+top: 0;</code></pre>
+          </div>
+          <!-- tabindex="0" permite rolar esta área também pelo teclado -->
+          <div class="demo ex-area-rolagem" tabindex="0" role="region" aria-label="Exemplo de sticky com rolagem">
+            <div class="caixa">Caixa 1</div>
+            <div class="caixa caixa-destaque ex-sticky">Caixa 2: sticky</div>
+            <div class="caixa">Caixa 3</div>
+            <div class="caixa">Caixa 4</div>
+            <div class="caixa">Caixa 5</div>
+            <div class="caixa">Caixa 6</div>
+            <div class="caixa">Caixa 7</div>
+            <div class="caixa">Caixa 8</div>
+          </div>
+        </section>
+
       </div>
     </section>
-
-    <section class="secao exemplo">
-      <div>
-        <h2>relative</h2>
-        <p>O elemento se desloca a partir do lugar onde estaria, e o espaço original continua reservado.</p>
-        <p>Aqui a caixa 2 andou 15px para baixo e 40px para a direita. As outras não se mexeram.</p>
-      </div>
-      <div class="demo">
-        <div class="caixa">Caixa 1</div>
-        <div class="caixa caixa-destaque ex-relative">Caixa 2: relative</div>
-        <div class="caixa">Caixa 3</div>
-      </div>
-    </section>
-
-    <section class="secao exemplo">
-      <div>
-        <h2>absolute</h2>
-        <p>O elemento sai da ordem normal e se posiciona em relação ao ancestral mais próximo que tenha <code>position</code> diferente de <code>static</code>.</p>
-        <p>Aqui a área tracejada é <code>relative</code> e a caixa amarela está no canto dela. O selo “Destaque” dos livros usa a mesma ideia.</p>
-      </div>
-      <div class="demo ex-pai-relative">
-        <div class="caixa">Caixa 1</div>
-        <div class="caixa">Caixa 2</div>
-        <div class="caixa caixa-destaque ex-absolute">absolute</div>
-      </div>
-    </section>
-
-    <section class="secao exemplo">
-      <div>
-        <h2>fixed</h2>
-        <p>O elemento fica preso à janela do navegador e não se move quando a página rola.</p>
-        <p>O botão “Voltar ao topo” também usa <code>fixed</code>.</p>
-      </div>
-      <div class="demo">
-        <p>Olhe o canto inferior esquerdo da janela: a etiqueta amarela continua lá enquanto você rola a página.</p>
-        <div class="caixa-destaque ex-fixed">Eu sou fixed</div>
-      </div>
-    </section>
-
-    <section class="secao exemplo">
-      <div>
-        <h2>sticky</h2>
-        <p>O elemento rola normalmente até chegar ao limite definido (<code>top: 0</code>) e então gruda ali.</p>
-        <p>Role a área de exemplo para ver. O cabeçalho do site também é <code>sticky</code> no computador e no tablet.</p>
-      </div>
-      <!-- tabindex="0" permite rolar esta área também pelo teclado -->
-      <div class="demo ex-area-rolagem" tabindex="0" role="region" aria-label="Exemplo de sticky com rolagem">
-        <div class="caixa">Caixa 1</div>
-        <div class="caixa caixa-destaque ex-sticky">Caixa 2: sticky</div>
-        <div class="caixa">Caixa 3</div>
-        <div class="caixa">Caixa 4</div>
-        <div class="caixa">Caixa 5</div>
-        <div class="caixa">Caixa 6</div>
-        <div class="caixa">Caixa 7</div>
-        <div class="caixa">Caixa 8</div>
-      </div>
-    </section>
-
   </main>
 
   <!-- RODAPÉ: igual em todas as páginas -->
   <footer class="rodape">
-    <p>Samuel Costa da Cunha – Programação Web 2026</p>
+    <div class="container rodape-colunas">
+      <div>
+        <h2>Biblioteca Online</h2>
+        <p>Acervo de romance, tecnologia, história e ficção para consulta e empréstimo.</p>
+      </div>
+      <div>
+        <h2>Endereço</h2>
+        <address>Rua das Letras, 250<br>Centro, Cidade Universitária</address>
+      </div>
+      <div>
+        <h2>Horário</h2>
+        <ul>
+          <li>Segunda a sexta: 8h às 22h</li>
+          <li>Sábado: 9h às 13h</li>
+        </ul>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="emprestimo.html">Empréstimo</a></li>
+          <li><a href="posicionamento.html">Posicionamento</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="rodape-final">
+      <p class="container">Samuel Costa da Cunha – Programação Web 2026</p>
+    </div>
   </footer>
 
   <!-- Botão com position: fixed. O JavaScript mostra quando a página é rolada -->
-  <button type="button" class="botao-topo escondido" id="botao-topo">Voltar ao topo</button>
+  <button type="button" class="botao-topo escondido" id="botao-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
 </body>
 </html>
