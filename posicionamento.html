@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página se adaptar à largura da tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exemplos visuais da propriedade position do CSS.">
+  <title>Posicionamento | Biblioteca Online</title>
+  <!-- Ícone vazio: evita que o navegador procure um favicon que não existe -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: o script só roda depois que o HTML terminou de carregar -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- CABEÇALHO: igual em todas as páginas -->
+  <header class="cabecalho">
+    <a class="logo" href="index.html">Biblioteca Online</a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <!-- aria-current marca a página em que o usuário está -->
+        <li><a href="index.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="emprestimo.html">Empréstimo</a></li>
+        <li><a href="posicionamento.html" aria-current="page">Posicionamento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="secao">
+      <h1>Posicionamento no CSS</h1>
+      <p>A propriedade <code>position</code> define como um elemento é colocado na página. Nos exemplos, a caixa amarela é a que recebe o <code>position</code>.</p>
+    </section>
+
+    <!-- Cada exemplo tem a explicação de um lado e a demonstração do outro -->
+    <section class="secao exemplo">
+      <div>
+        <h2>static</h2>
+        <p>É o valor padrão. O elemento fica na ordem normal da página, e <code>top</code> e <code>left</code> não fazem efeito.</p>
+        <p>Aqui a caixa 2 tem <code>top: 20px</code>, mas não sai do lugar.</p>
+      </div>
+      <div class="demo">
+        <div class="caixa">Caixa 1</div>
+        <div class="caixa caixa-destaque ex-static">Caixa 2: static</div>
+        <div class="caixa">Caixa 3</div>
+      </div>
+    </section>
+
+    <section class="secao exemplo">
+      <div>
+        <h2>relative</h2>
+        <p>O elemento se desloca a partir do lugar onde estaria, e o espaço original continua reservado.</p>
+        <p>Aqui a caixa 2 andou 15px para baixo e 40px para a direita. As outras não se mexeram.</p>
+      </div>
+      <div class="demo">
+        <div class="caixa">Caixa 1</div>
+        <div class="caixa caixa-destaque ex-relative">Caixa 2: relative</div>
+        <div class="caixa">Caixa 3</div>
+      </div>
+    </section>
+
+    <section class="secao exemplo">
+      <div>
+        <h2>absolute</h2>
+        <p>O elemento sai da ordem normal e se posiciona em relação ao ancestral mais próximo que tenha <code>position</code> diferente de <code>static</code>.</p>
+        <p>Aqui a área tracejada é <code>relative</code> e a caixa amarela está no canto dela. O selo “Destaque” dos livros usa a mesma ideia.</p>
+      </div>
+      <div class="demo ex-pai-relative">
+        <div class="caixa">Caixa 1</div>
+        <div class="caixa">Caixa 2</div>
+        <div class="caixa caixa-destaque ex-absolute">absolute</div>
+      </div>
+    </section>
+
+    <section class="secao exemplo">
+      <div>
+        <h2>fixed</h2>
+        <p>O elemento fica preso à janela do navegador e não se move quando a página rola.</p>
+        <p>O botão “Voltar ao topo” também usa <code>fixed</code>.</p>
+      </div>
+      <div class="demo">
+        <p>Olhe o canto inferior esquerdo da janela: a etiqueta amarela continua lá enquanto você rola a página.</p>
+        <div class="caixa-destaque ex-fixed">Eu sou fixed</div>
+      </div>
+    </section>
+
+    <section class="secao exemplo">
+      <div>
+        <h2>sticky</h2>
+        <p>O elemento rola normalmente até chegar ao limite definido (<code>top: 0</code>) e então gruda ali.</p>
+        <p>Role a área de exemplo para ver. O cabeçalho do site também é <code>sticky</code> no computador e no tablet.</p>
+      </div>
+      <!-- tabindex="0" permite rolar esta área também pelo teclado -->
+      <div class="demo ex-area-rolagem" tabindex="0" role="region" aria-label="Exemplo de sticky com rolagem">
+        <div class="caixa">Caixa 1</div>
+        <div class="caixa caixa-destaque ex-sticky">Caixa 2: sticky</div>
+        <div class="caixa">Caixa 3</div>
+        <div class="caixa">Caixa 4</div>
+        <div class="caixa">Caixa 5</div>
+        <div class="caixa">Caixa 6</div>
+        <div class="caixa">Caixa 7</div>
+        <div class="caixa">Caixa 8</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ: igual em todas as páginas -->
+  <footer class="rodape">
+    <p>Samuel Costa da Cunha – Programação Web 2026</p>
+  </footer>
+
+  <!-- Botão com position: fixed. O JavaScript mostra quando a página é rolada -->
+  <button type="button" class="botao-topo escondido" id="botao-topo">Voltar ao topo</button>
+
+</body>
+</html>

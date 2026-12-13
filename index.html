@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página se adaptar à largura da tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca Online: catálogo de livros e pedido de empréstimo.">
+  <title>Início | Biblioteca Online</title>
+  <!-- Ícone vazio: evita que o navegador procure um favicon que não existe -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: o script só roda depois que o HTML terminou de carregar -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- CABEÇALHO: igual em todas as páginas -->
+  <header class="cabecalho">
+    <a class="logo" href="index.html">Biblioteca Online</a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <!-- aria-current marca a página em que o usuário está -->
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="emprestimo.html">Empréstimo</a></li>
+        <li><a href="posicionamento.html">Posicionamento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO: texto de um lado, estante do outro -->
+    <section class="apresentacao">
+      <div class="apresentacao-conteudo">
+        <div class="apresentacao-texto">
+          <h1>Escolha o livro aqui e retire na biblioteca</h1>
+          <p>Consulte o acervo de romance, tecnologia, história e ficção e peça o empréstimo sem sair de casa.</p>
+          <a class="botao botao-claro" href="catalogo.html">Ver o catálogo</a>
+        </div>
+
+        <!-- Estante feita só com CSS. É decorativa, por isso o aria-hidden -->
+        <div class="estante" aria-hidden="true">
+          <span class="lombada romance">Dom Casmurro</span>
+          <span class="lombada tecnologia">Código Limpo</span>
+          <span class="lombada ficcao">Duna</span>
+          <span class="lombada historia">Sapiens</span>
+          <span class="lombada romance">Iracema</span>
+          <span class="lombada ficcao">Fahrenheit 451</span>
+          <span class="lombada historia">1808</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES: 4 cards de livros -->
+    <section class="secao">
+      <h2>Destaques da semana</h2>
+      <div class="lista-livros">
+
+        <article class="livro" data-categoria="romance">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">Dom Casmurro</h3>
+            <p class="livro-autor">Machado de Assis</p>
+          </div>
+          <p class="livro-categoria">Romance</p>
+        </article>
+
+        <article class="livro" data-categoria="tecnologia">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">Código Limpo</h3>
+            <p class="livro-autor">Robert C. Martin</p>
+          </div>
+          <p class="livro-categoria">Tecnologia</p>
+        </article>
+
+        <article class="livro" data-categoria="historia">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">1808</h3>
+            <p class="livro-autor">Laurentino Gomes</p>
+          </div>
+          <p class="livro-categoria">História</p>
+        </article>
+
+        <article class="livro" data-categoria="ficcao">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">Duna</h3>
+            <p class="livro-autor">Frank Herbert</p>
+          </div>
+          <p class="livro-categoria">Ficção</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SOBRE E HORÁRIO -->
+    <section class="secao duas-colunas">
+      <div>
+        <h2>Sobre a biblioteca</h2>
+        <p>A Biblioteca Online reúne clássicos da literatura, livros de programação, obras de história e ficção científica.</p>
+        <p>Encontrou o que queria? Preencha o <a href="emprestimo.html">pedido de empréstimo</a>, escolha o dia da retirada e busque o livro no balcão.</p>
+      </div>
+      <div>
+        <h2>Horário de funcionamento</h2>
+        <table class="horario">
+          <tbody>
+            <tr><th scope="row">Segunda a sexta</th><td>8h às 22h</td></tr>
+            <tr><th scope="row">Sábado</th><td>9h às 13h</td></tr>
+            <tr><th scope="row">Domingo e feriados</th><td>Fechada</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ: igual em todas as páginas -->
+  <footer class="rodape">
+    <p>Samuel Costa da Cunha – Programação Web 2026</p>
+  </footer>
+
+  <!-- Botão com position: fixed. O JavaScript mostra quando a página é rolada -->
+  <button type="button" class="botao-topo escondido" id="botao-topo">Voltar ao topo</button>
+
+</body>
+</html>

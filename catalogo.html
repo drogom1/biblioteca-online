@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página se adaptar à largura da tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Busque livros por título, autor ou categoria.">
+  <title>Catálogo | Biblioteca Online</title>
+  <!-- Ícone vazio: evita que o navegador procure um favicon que não existe -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: o script só roda depois que o HTML terminou de carregar -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- CABEÇALHO: igual em todas as páginas -->
+  <header class="cabecalho">
+    <a class="logo" href="index.html">Biblioteca Online</a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <!-- aria-current marca a página em que o usuário está -->
+        <li><a href="index.html">Início</a></li>
+        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a href="emprestimo.html">Empréstimo</a></li>
+        <li><a href="posicionamento.html">Posicionamento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="secao">
+      <h1>Catálogo</h1>
+
+      <!-- BUSCA E FILTROS: o JavaScript usa os ids e o data-filtro -->
+      <div class="ferramentas">
+        <div class="campo-busca">
+          <label for="busca">Buscar por título ou autor</label>
+          <input type="search" id="busca" placeholder="Ex.: Machado" autocomplete="off">
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar por categoria">
+          <!-- aria-pressed="true" indica qual filtro está ligado -->
+          <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro" data-filtro="romance" aria-pressed="false">Romance</button>
+          <button type="button" class="filtro" data-filtro="tecnologia" aria-pressed="false">Tecnologia</button>
+          <button type="button" class="filtro" data-filtro="historia" aria-pressed="false">História</button>
+          <button type="button" class="filtro" data-filtro="ficcao" aria-pressed="false">Ficção</button>
+        </div>
+      </div>
+
+      <h2 class="so-leitor-de-tela">Lista de livros</h2>
+
+      <!-- LISTA: cada card tem data-categoria, usado no filtro e na cor da capa -->
+      <div class="lista-livros" id="lista-livros">
+
+        <article class="livro" data-categoria="romance">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">Dom Casmurro</h3>
+            <p class="livro-autor">Machado de Assis</p>
+          </div>
+          <p class="livro-categoria">Romance</p>
+        </article>
+
+        <article class="livro" data-categoria="tecnologia">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">Código Limpo</h3>
+            <p class="livro-autor">Robert C. Martin</p>
+          </div>
+          <p class="livro-categoria">Tecnologia</p>
+        </article>
+
+        <article class="livro" data-categoria="historia">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">1808</h3>
+            <p class="livro-autor">Laurentino Gomes</p>
+          </div>
+          <p class="livro-categoria">História</p>
+        </article>
+
+        <article class="livro" data-categoria="ficcao">
+          <span class="selo">Destaque</span>
+          <div class="capa">
+            <h3 class="livro-titulo">Duna</h3>
+            <p class="livro-autor">Frank Herbert</p>
+          </div>
+          <p class="livro-categoria">Ficção</p>
+        </article>
+
+        <article class="livro" data-categoria="romance">
+          <div class="capa">
+            <h3 class="livro-titulo">Orgulho e Preconceito</h3>
+            <p class="livro-autor">Jane Austen</p>
+          </div>
+          <p class="livro-categoria">Romance</p>
+        </article>
+
+        <article class="livro" data-categoria="tecnologia">
+          <div class="capa">
+            <h3 class="livro-titulo">O Programador Pragmático</h3>
+            <p class="livro-autor">Andrew Hunt e David Thomas</p>
+          </div>
+          <p class="livro-categoria">Tecnologia</p>
+        </article>
+
+        <article class="livro" data-categoria="historia">
+          <div class="capa">
+            <h3 class="livro-titulo">Sapiens</h3>
+            <p class="livro-autor">Yuval Noah Harari</p>
+          </div>
+          <p class="livro-categoria">História</p>
+        </article>
+
+        <article class="livro" data-categoria="ficcao">
+          <div class="capa">
+            <h3 class="livro-titulo">1984</h3>
+            <p class="livro-autor">George Orwell</p>
+          </div>
+          <p class="livro-categoria">Ficção</p>
+        </article>
+
+        <article class="livro" data-categoria="romance">
+          <div class="capa">
+            <h3 class="livro-titulo">Iracema</h3>
+            <p class="livro-autor">José de Alencar</p>
+          </div>
+          <p class="livro-categoria">Romance</p>
+        </article>
+
+        <article class="livro" data-categoria="tecnologia">
+          <div class="capa">
+            <h3 class="livro-titulo">Algoritmos: Teoria e Prática</h3>
+            <p class="livro-autor">Thomas H. Cormen</p>
+          </div>
+          <p class="livro-categoria">Tecnologia</p>
+        </article>
+
+        <article class="livro" data-categoria="historia">
+          <div class="capa">
+            <h3 class="livro-titulo">Brasil: Uma Biografia</h3>
+            <p class="livro-autor">Lilia Schwarcz e Heloisa Starling</p>
+          </div>
+          <p class="livro-categoria">História</p>
+        </article>
+
+        <article class="livro" data-categoria="ficcao">
+          <div class="capa">
+            <h3 class="livro-titulo">Fahrenheit 451</h3>
+            <p class="livro-autor">Ray Bradbury</p>
+          </div>
+          <p class="livro-categoria">Ficção</p>
+        </article>
+
+      </div>
+
+      <!-- Começa escondida. O JavaScript mostra quando nenhum card aparece -->
+      <div class="sem-resultado escondido" id="sem-resultado" role="status">
+        <p><strong>Nenhum livro encontrado</strong></p>
+        <p>Confira a escrita ou escolha outra categoria.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ: igual em todas as páginas -->
+  <footer class="rodape">
+    <p>Samuel Costa da Cunha – Programação Web 2026</p>
+  </footer>
+
+  <!-- Botão com position: fixed. O JavaScript mostra quando a página é rolada -->
+  <button type="button" class="botao-topo escondido" id="botao-topo">Voltar ao topo</button>
+
+</body>
+</html>

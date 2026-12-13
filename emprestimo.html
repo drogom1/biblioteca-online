@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página se adaptar à largura da tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Peça o empréstimo de um livro da biblioteca.">
+  <title>Empréstimo | Biblioteca Online</title>
+  <!-- Ícone vazio: evita que o navegador procure um favicon que não existe -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: o script só roda depois que o HTML terminou de carregar -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- CABEÇALHO: igual em todas as páginas -->
+  <header class="cabecalho">
+    <a class="logo" href="index.html">Biblioteca Online</a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <!-- aria-current marca a página em que o usuário está -->
+        <li><a href="index.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="emprestimo.html" aria-current="page">Empréstimo</a></li>
+        <li><a href="posicionamento.html">Posicionamento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="secao secao-estreita">
+      <h1>Pedido de empréstimo</h1>
+      <p>Preencha todos os campos para reservar o livro.</p>
+
+      <!-- novalidate desliga a validação do navegador: quem valida é o nosso JavaScript -->
+      <form class="formulario" id="form-emprestimo" novalidate>
+
+        <!-- Cada campo tem: label, input e um span vazio onde o erro aparece -->
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome">
+          <span class="erro" id="erro-nome"></span>
+        </div>
+
+        <div class="campo">
+          <label for="matricula">Matrícula (só números)</label>
+          <input type="text" id="matricula" name="matricula" inputmode="numeric" aria-describedby="erro-matricula">
+          <span class="erro" id="erro-matricula"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.com" aria-describedby="erro-email">
+          <span class="erro" id="erro-email"></span>
+        </div>
+
+        <div class="campo">
+          <label for="livro">Livro</label>
+          <select id="livro" name="livro" aria-describedby="erro-livro">
+            <option value="">Selecione um livro</option>
+            <optgroup label="Romance">
+              <option value="Dom Casmurro">Dom Casmurro</option>
+              <option value="Orgulho e Preconceito">Orgulho e Preconceito</option>
+              <option value="Iracema">Iracema</option>
+            </optgroup>
+            <optgroup label="Tecnologia">
+              <option value="Código Limpo">Código Limpo</option>
+              <option value="O Programador Pragmático">O Programador Pragmático</option>
+              <option value="Algoritmos: Teoria e Prática">Algoritmos: Teoria e Prática</option>
+            </optgroup>
+            <optgroup label="História">
+              <option value="1808">1808</option>
+              <option value="Sapiens">Sapiens</option>
+              <option value="Brasil: Uma Biografia">Brasil: Uma Biografia</option>
+            </optgroup>
+            <optgroup label="Ficção">
+              <option value="Duna">Duna</option>
+              <option value="1984">1984</option>
+              <option value="Fahrenheit 451">Fahrenheit 451</option>
+            </optgroup>
+          </select>
+          <span class="erro" id="erro-livro"></span>
+        </div>
+
+        <div class="campo">
+          <label for="data">Data de retirada</label>
+          <input type="date" id="data" name="data" aria-describedby="erro-data">
+          <span class="erro" id="erro-data"></span>
+        </div>
+
+        <button type="submit" class="botao">Pedir empréstimo</button>
+      </form>
+
+      <!-- O JavaScript escreve aqui a mensagem de sucesso -->
+      <p class="sucesso escondido" id="mensagem-sucesso" role="status"></p>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ: igual em todas as páginas -->
+  <footer class="rodape">
+    <p>Samuel Costa da Cunha – Programação Web 2026</p>
+  </footer>
+
+  <!-- Botão com position: fixed. O JavaScript mostra quando a página é rolada -->
+  <button type="button" class="botao-topo escondido" id="botao-topo">Voltar ao topo</button>
+
+</body>
+</html>
